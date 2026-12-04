@@ -1,0 +1,8 @@
+{
+  "name": "实时天气",
+  "short_name": "天气",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#eaf4fb",
+  "theme_color": "#eaf4fb"
+}

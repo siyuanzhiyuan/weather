@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#eaf4fb">
+  <meta name="apple-mobile-web-app-title" content="天气">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="manifest" href="manifest.json">
   <title>实时天气</title>
   <style>
     :root {
@@ -19,23 +24,25 @@
 
     body {
       min-height: 100vh;
+      min-height: 100svh;
       margin: 0;
       display: grid;
       place-items: center;
-      padding: 28px 18px;
+      padding: max(28px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right))
+        max(28px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
       background:
         radial-gradient(ellipse at 12% 18%, rgba(255, 255, 255, .95), transparent 34%),
         linear-gradient(145deg, #edf7fc 0%, #dceefa 52%, #e8f3fa 100%);
     }
 
-    main { width: min(100%, 440px); }
+    main { width: min(100%, 440px); min-width: 0; }
 
     .eyebrow {
       margin: 0 0 12px;
       color: #6b8aa2;
       font-size: .78rem;
       font-weight: 700;
-      letter-spacing: .16em;
+      letter-spacing: clamp(.06em, 2vw, .16em);
       text-align: center;
       text-transform: uppercase;
     }
@@ -268,6 +275,25 @@
       .forecast-section { padding: 19px 14px; }
       .forecast-days { gap: 6px; }
       .forecast-day { padding: 12px 5px; }
+      .temperature { font-size: clamp(3.5rem, 18vw, 4.5rem); }
+      .condition { font-size: .98rem; }
+      .updated { overflow-wrap: anywhere; }
+    }
+
+    @media (max-width: 520px) {
+      .forecast-days {
+        display: flex;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        padding: 0 1px 8px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+      }
+
+      .forecast-day {
+        flex: 0 0 132px;
+        scroll-snap-align: start;
+      }
     }
   </style>
 </head>
