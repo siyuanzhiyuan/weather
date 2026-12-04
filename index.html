@@ -47,15 +47,6 @@
       text-transform: uppercase;
     }
 
-    h1 {
-      margin: 0 0 24px;
-      color: #18334b;
-      font-size: clamp(1.8rem, 7vw, 2.25rem);
-      font-weight: 750;
-      letter-spacing: -.04em;
-      text-align: center;
-    }
-
     .card {
       overflow: hidden;
       padding: 28px;
@@ -107,6 +98,39 @@
     button:hover:not(:disabled) { background: #1d6e9b; transform: translateY(-1px); }
     button:disabled { cursor: wait; opacity: .7; }
 
+    .location-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      margin: -12px 0 20px;
+    }
+
+    .location-button {
+      min-width: 0;
+      height: 42px;
+      padding: 0 16px;
+      border: 1px solid #b9d1e0;
+      background: #f5fafc;
+      color: #397493;
+      font-size: .9rem;
+    }
+
+    .location-button:hover:not(:disabled) {
+      border-color: #8eb6cd;
+      background: #eaf4f9;
+    }
+
+    .location-feedback {
+      min-height: 1.2em;
+      margin: 0;
+      color: #397493;
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .location-feedback.error { color: #bd4d4d; }
+
     .status {
       min-height: 24px;
       margin: -10px 0 14px;
@@ -148,6 +172,48 @@
 
     .temperature span { font-size: .52em; vertical-align: top; }
 
+    .temperature-range {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .temperature-range[hidden] { display: none; }
+
+    .range-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #f87171;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .range-tag.extreme {
+      background: #ef4444;
+      animation: range-breathe 2s ease-in-out infinite;
+    }
+
+    @keyframes range-breathe {
+      0%, 100% { opacity: .8; }
+      50% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .range-tag.extreme { animation: none; }
+    }
+
+    .temperature-range-message {
+      margin: 0;
+      color: #f87171;
+      font-size: 13px;
+    }
+
     .condition {
       margin: 8px 0 0;
       color: #42657f;
@@ -176,69 +242,175 @@
 
     .forecast-section {
       margin-top: 20px;
-      padding: 22px 20px;
+      overflow: hidden;
       border: 1px solid rgba(255, 255, 255, .8);
       border-radius: 22px;
-      background: rgba(255, 255, 255, .82);
+      background: rgba(255, 255, 255, .94);
       box-shadow: 0 14px 40px rgba(48, 91, 122, .09);
     }
 
+    .forecast-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid #edf1f4;
+    }
+
     .forecast-section h2 {
-      margin: 0 0 16px;
+      margin: 0;
       color: #294b64;
-      font-size: 1rem;
+      font-size: 1.12rem;
       font-weight: 700;
     }
 
+    .forecast-mode {
+      flex: 0 0 auto;
+      padding: 6px 12px;
+      border: 1px solid #e7ebee;
+      border-radius: 999px;
+      color: #526b7d;
+      font-size: .84rem;
+      line-height: 1.2;
+    }
+
+    .forecast-mode span { padding-left: 4px; color: #8295a3; }
+
     .forecast-status {
-      margin: 0;
+      margin: 18px 12px;
       color: #668197;
       font-size: .85rem;
       text-align: center;
     }
 
+    .forecast-status:empty { display: none; }
+
     .forecast-status.error { color: #bd4d4d; }
 
     .forecast-days {
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      padding: 14px 8px 18px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: thin;
+    }
+
+    .forecast-track {
+      --forecast-column-width: 136px;
+      position: relative;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(5, var(--forecast-column-width));
+      width: max-content;
+      min-width: 100%;
     }
 
     .forecast-day {
+      position: relative;
+      z-index: 1;
       min-width: 0;
-      padding: 13px 8px;
-      border: 1px solid #e8eef3;
-      border-radius: 16px;
-      background: #f8fbfd;
+      padding: 12px 9px 14px;
+      border-radius: 20px;
+      color: #263d4d;
       text-align: center;
+      scroll-snap-align: start;
+    }
+
+    .forecast-day.featured {
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(65, 113, 150, .13);
     }
 
     .forecast-date {
-      min-height: 2.4em;
+      min-height: 2.5em;
       margin: 0;
-      color: #668197;
-      font-size: .73rem;
+      color: #263d4d;
+      font-size: .98rem;
       font-weight: 600;
-      line-height: 1.25;
+      line-height: 1.3;
+    }
+
+    .forecast-date time {
+      display: block;
+      margin-top: 4px;
+      color: #9aa8b2;
+      font-size: .88rem;
+      font-weight: 400;
+    }
+
+    .forecast-condition {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: #405462;
+      font-size: .96rem;
     }
 
     .forecast-icon {
-      margin: 8px 0;
-      font-size: 1.8rem;
+      height: 48px;
+      margin: 6px 0 2px;
+      font-size: 2.3rem;
       line-height: 1.2;
     }
 
     .forecast-temperature {
       margin: 0;
-      color: #294b64;
-      font-size: .88rem;
+      color: #263d4d;
+      font-size: 1.5rem;
       font-weight: 700;
       white-space: nowrap;
     }
 
+    .forecast-chart-space { height: 138px; }
+
+    .forecast-chart {
+      position: absolute;
+      z-index: 2;
+      top: 178px;
+      left: 0;
+      width: 100%;
+      height: 138px;
+      overflow: visible;
+      pointer-events: none;
+    }
+
+    .forecast-minimum {
+      margin: 0;
+      color: #263d4d;
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+
+    .forecast-range-slot {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      height: 20px;
+      margin-top: 4px;
+    }
+
+    .forecast-range-tag {
+      display: inline-block;
+      margin: 0;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #f87171;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .forecast-range-tag.extreme {
+      background: #ef4444;
+      animation: range-breathe 2s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .forecast-range-tag.extreme { animation: none; }
+    }
+
     .forecast-humidity {
-      margin: 6px 0 0;
+        margin: 8px 0 0;
       color: #8499a9;
       font-size: .72rem;
     }
@@ -268,50 +440,119 @@
     .forecast-alert.humidity-high { background: #f0e8ff; color: #7049a4; }
     .forecast-alert.humidity-low { background: #fff6d8; color: #8a6b0a; }
 
-    @media (max-width: 390px) {
-      .card { padding: 22px 18px; }
-      .detail { padding: 0 4px; }
-      .detail-value { font-size: .94rem; }
-      .forecast-section { padding: 19px 14px; }
-      .forecast-days { gap: 6px; }
-      .forecast-day { padding: 12px 5px; }
-      .temperature { font-size: clamp(3.5rem, 18vw, 4.5rem); }
-      .condition { font-size: .98rem; }
-      .updated { overflow-wrap: anywhere; }
+    @media (max-width: 520px) {
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+          max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+      }
+
+      main { width: 100%; }
+      .eyebrow { display: none; }
+      .card { padding: 13px 15px; border-radius: 20px; }
+      form { gap: 7px; margin-bottom: 10px; }
+      input { height: 40px; padding: 0 11px; font-size: .9rem; }
+      button { min-width: 68px; height: 40px; padding: 0 12px; font-size: .9rem; }
+      .location-actions { gap: 2px; margin: -4px 0 6px; }
+      .location-button { height: 32px; font-size: .78rem; }
+      .location-feedback { min-height: 1em; font-size: .68rem; }
+      .status { min-height: 0; margin: 0 0 5px; font-size: .75rem; }
+      .weather-top { padding: 2px 0 9px; }
+      .place { font-size: .86rem; }
+      .icon { margin: 3px 0 0; font-size: 2.1rem; }
+      .temperature { font-size: 3.2rem; }
+      .temperature-range { gap: 3px; margin-top: 2px; }
+      .temperature-range-message { font-size: 11px; }
+      .range-tag { padding: 1px 5px; font-size: 9px; }
+      .condition { margin-top: 4px; font-size: .88rem; }
+      .details { padding-top: 9px; }
+      .detail { padding: 0 3px; }
+      .detail-label { font-size: .68rem; }
+      .detail-value { margin-top: 3px; font-size: .86rem; }
+      .updated { margin-top: 8px; font-size: .64rem; overflow-wrap: anywhere; }
+      .forecast-section { margin-top: 8px; border-radius: 18px; }
+      .forecast-heading { padding: 9px 12px 8px; }
+      .forecast-section h2 { font-size: .9rem; }
+      .forecast-mode { padding: 4px 9px; font-size: .7rem; }
+      .forecast-status { margin: 8px 6px; font-size: .72rem; }
+      .forecast-days { overflow: hidden; padding: 5px 3px 7px; }
+      .forecast-track {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        width: 100%;
+      }
+      .forecast-day { padding: 7px 3px 8px; border-radius: 12px; }
+      .forecast-date { min-height: 2.35em; font-size: .66rem; }
+      .forecast-date time { margin-top: 2px; font-size: .62rem; }
+      .forecast-condition {
+        min-height: 2.2em;
+        margin-top: 5px;
+        overflow: hidden;
+        font-size: .68rem;
+        line-height: 1.1;
+      }
+      .forecast-icon { height: 31px; margin: 3px 0 1px; font-size: 1.45rem; }
+      .forecast-temperature,
+      .forecast-minimum { font-size: .98rem; }
+      .forecast-chart-space { height: 64px; }
+      .forecast-chart { top: 123px; height: 64px; }
+      .forecast-range-slot { height: 16px; margin-top: 3px; }
+      .forecast-range-tag { padding: 1px 3px; font-size: 8px; }
+      .forecast-humidity { margin-top: 5px; font-size: .58rem; }
+      .forecast-alerts { gap: 3px; margin-top: 5px; }
+      .forecast-alert { padding: 3px 4px; font-size: .48rem; }
     }
 
-    @media (max-width: 520px) {
-      .forecast-days {
-        display: flex;
-        overflow-x: auto;
-        overscroll-behavior-x: contain;
-        padding: 0 1px 8px;
-        scroll-snap-type: x mandatory;
-        scrollbar-width: thin;
+    @media (max-height: 720px) and (max-width: 520px) {
+      body {
+        align-items: flex-start;
+        padding-top: max(2px, env(safe-area-inset-top));
+        padding-bottom: max(2px, env(safe-area-inset-bottom));
       }
 
-      .forecast-day {
-        flex: 0 0 132px;
-        scroll-snap-align: start;
-      }
+      .location-actions { margin-bottom: 3px; }
+      .weather-top { padding-bottom: 5px; }
+      .icon { font-size: 1.8rem; }
+      .temperature { font-size: 2.8rem; }
+      .details { padding-top: 6px; }
+      .updated { margin-top: 5px; }
+      .forecast-section { margin-top: 5px; }
+      .forecast-heading { padding-top: 6px; padding-bottom: 6px; }
+      .forecast-days { padding-top: 3px; padding-bottom: 4px; }
+      .forecast-day { padding-top: 4px; padding-bottom: 5px; }
+      .forecast-chart-space { height: 40px; }
+      .forecast-chart { top: 115px; height: 40px; }
+      .forecast-condition { margin-top: 3px; }
+      .forecast-icon { height: 26px; font-size: 1.25rem; }
+      .forecast-range-slot { height: 14px; margin-top: 2px; }
+      .forecast-humidity { margin-top: 3px; }
+      .forecast-alerts { margin-top: 3px; }
     }
   </style>
 </head>
 <body>
   <main>
     <p class="eyebrow">Weather · Open-Meteo</p>
-    <h1>此刻的天气</h1>
     <section class="card" aria-label="天气查询">
       <form id="search-form">
         <input id="city-input" type="search" placeholder="输入城市名称" aria-label="城市名称" autocomplete="off" required>
         <button id="search-button" type="submit">查询</button>
       </form>
+      <div class="location-actions">
+        <button class="location-button" id="location-button" type="button">📍 使用当前位置</button>
+        <p class="location-feedback" id="location-feedback" role="status" aria-live="polite"></p>
+      </div>
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <div class="weather" id="weather" hidden>
         <div class="weather-top">
           <p class="place" id="place"></p>
           <div class="icon" id="icon" aria-hidden="true"></div>
           <p class="temperature"><span id="temperature"></span><span>°</span></p>
+          <div class="temperature-range" id="temperature-range" hidden>
+            <span class="range-tag" id="temperature-range-tag"></span>
+            <p class="temperature-range-message" id="temperature-range-message"></p>
+          </div>
           <p class="condition" id="condition"></p>
         </div>
         <div class="details">
@@ -332,7 +573,10 @@
       </div>
     </section>
     <section class="forecast-section" aria-labelledby="forecast-title">
-      <h2 id="forecast-title">未来3天预报</h2>
+      <div class="forecast-heading">
+        <h2 id="forecast-title">未来5天预报</h2>
+        <span class="forecast-mode" aria-label="预报趋势样式">折线<span aria-hidden="true">⌄</span></span>
+      </div>
       <p class="forecast-status" id="forecast-status" role="status" aria-live="polite">天气查询后显示预报</p>
       <div class="forecast-days" id="forecast-days" hidden></div>
     </section>
@@ -341,11 +585,23 @@
     const form = document.querySelector("#search-form");
     const cityInput = document.querySelector("#city-input");
     const searchButton = document.querySelector("#search-button");
+    const locationButton = document.querySelector("#location-button");
+    const locationFeedback = document.querySelector("#location-feedback");
     const statusMessage = document.querySelector("#status");
     const weatherPanel = document.querySelector("#weather");
     const forecastStatus = document.querySelector("#forecast-status");
     const forecastDays = document.querySelector("#forecast-days");
     let activeRequest = 0;
+    let locationAttemptSequence = 0;
+    let locationFeedbackTimer;
+    const DEFAULT_LOCATION = {
+      name: "成都",
+      admin1: "四川省",
+      country: "中国",
+      latitude: 30.5728,
+      longitude: 104.0668
+    };
+    const SAVED_LOCATION_KEY = "weather-app-last-location";
 
     const conditions = {
       0: ["晴朗", "☀️"], 1: ["大致晴朗", "🌤️"], 2: ["局部多云", "⛅"], 3: ["阴天", "☁️"],
@@ -386,15 +642,15 @@
         latitude,
         longitude,
         daily: "temperature_2m_max,temperature_2m_min,relative_humidity_2m_mean,weather_code",
-        forecast_days: "4",
+        forecast_days: "6",
         timezone
       });
       const response = await fetch(forecastUrl);
       if (!response.ok) throw new Error("未来天气预报暂时不可用。");
       const forecast = await response.json();
       const daily = forecast.daily;
-      if (!daily || !daily.time || daily.time.length < 4) {
-        throw new Error("暂时无法获取完整的未来3天预报。");
+      if (!daily || !daily.time || daily.time.length < 6) {
+        throw new Error("暂时无法获取完整的未来5天预报。");
       }
       return daily;
     }
@@ -410,6 +666,60 @@
 
       const current = await getForecast(location.latitude, location.longitude, "auto");
       return { location, current };
+    }
+
+    async function getWeatherAtLocation(location) {
+      const current = await getForecast(location.latitude, location.longitude, "auto");
+      return { location, current };
+    }
+
+    function getSavedLocation() {
+      try {
+        const savedLocation = JSON.parse(localStorage.getItem(SAVED_LOCATION_KEY));
+        if (
+          savedLocation &&
+          typeof savedLocation.name === "string" &&
+          savedLocation.name.trim() &&
+          Number.isFinite(savedLocation.latitude) &&
+          Number.isFinite(savedLocation.longitude)
+        ) {
+          return {
+            ...savedLocation,
+            name: savedLocation.name.trim(),
+            admin1: typeof savedLocation.admin1 === "string" ? savedLocation.admin1 : "",
+            country: typeof savedLocation.country === "string" ? savedLocation.country : ""
+          };
+        }
+      } catch (error) {
+        console.warn("无法读取上次保存的位置。", error);
+      }
+      return null;
+    }
+
+    function saveLocation(location) {
+      try {
+        localStorage.setItem(SAVED_LOCATION_KEY, JSON.stringify({
+          name: location.name,
+          admin1: location.admin1 || "",
+          country: location.country || "",
+          latitude: location.latitude,
+          longitude: location.longitude
+        }));
+      } catch (error) {
+        console.warn("无法保存当前位置。", error);
+      }
+    }
+
+    function showLocationFeedback(message, isError, duration) {
+      clearTimeout(locationFeedbackTimer);
+      locationFeedback.textContent = message;
+      locationFeedback.classList.toggle("error", Boolean(isError));
+      if (duration) {
+        locationFeedbackTimer = setTimeout(() => {
+          locationFeedback.textContent = "";
+          locationFeedback.classList.remove("error");
+        }, duration);
+      }
     }
 
     function getCurrentPosition() {
@@ -460,6 +770,32 @@
       weatherPanel.hidden = false;
     }
 
+    function renderTemperatureRange(daily, index, forecastCard) {
+      const maximum = daily.temperature_2m_max[index];
+      const minimum = daily.temperature_2m_min[index];
+      if (!Number.isFinite(maximum) || !Number.isFinite(minimum)) return;
+
+      const difference = maximum - minimum;
+      if (difference < 10) return;
+
+      const isExtreme = difference >= 13;
+      if (forecastCard) {
+        const label = document.createElement("span");
+        label.className = `forecast-range-tag${isExtreme ? " extreme" : ""}`;
+        label.textContent = isExtreme ? "温差极大" : "温差大";
+        forecastCard.append(label);
+        return;
+      }
+
+      const rangeNotice = document.querySelector("#temperature-range");
+      const rangeTag = document.querySelector("#temperature-range-tag");
+      rangeTag.textContent = isExtreme ? "温差极大" : "温差大";
+      rangeTag.classList.toggle("extreme", isExtreme);
+      document.querySelector("#temperature-range-message").textContent =
+        `⚠️ 昼夜温差 ${Math.round(difference)}°，早晚注意添衣`;
+      rangeNotice.hidden = false;
+    }
+
     function formatForecastDate(date, dayIndex) {
       const [, month, day] = date.split("-");
       const dateLabel = `${month}/${day}`;
@@ -470,9 +806,103 @@
       return `周${weekday} ${dateLabel}`;
     }
 
+    function createForecastChart(track, daily) {
+      const svgNamespace = "http://www.w3.org/2000/svg";
+      const chartHeight = 138;
+      const columnWidth = track.clientWidth / 5;
+      const highs = daily.temperature_2m_max.slice(1, 6);
+      const lows = daily.temperature_2m_min.slice(1, 6);
+      const highMinimum = Math.min(...highs);
+      const highMaximum = Math.max(...highs);
+      const lowMinimum = Math.min(...lows);
+      const lowMaximum = Math.max(...lows);
+      const highSpread = highMaximum - highMinimum || 1;
+      const lowSpread = lowMaximum - lowMinimum || 1;
+      const highPoints = highs.map((temperature, index) => ({
+        x: columnWidth * (index + .5),
+        y: 22 + ((highMaximum - temperature) / highSpread) * 26
+      }));
+      const lowPoints = lows.map((temperature, index) => ({
+        x: columnWidth * (index + .5),
+        y: 91 + ((lowMaximum - temperature) / lowSpread) * 26
+      }));
+      const smoothPath = (points) => {
+        let path = `M ${points[0].x} ${points[0].y}`;
+        for (let index = 1; index < points.length; index += 1) {
+          const previous = points[index - 1];
+          const current = points[index];
+          const midpoint = (previous.x + current.x) / 2;
+          path += ` C ${midpoint} ${previous.y}, ${midpoint} ${current.y}, ${current.x} ${current.y}`;
+        }
+        return path;
+      };
+      const areaPath = (points) =>
+        `${smoothPath(points)} L ${points[points.length - 1].x} ${chartHeight} L ${points[0].x} ${chartHeight} Z`;
+      const addPath = (className, d, fill, stroke, strokeWidth) => {
+        const path = document.createElementNS(svgNamespace, "path");
+        path.setAttribute("class", className);
+        path.setAttribute("d", d);
+        path.setAttribute("fill", fill);
+        if (stroke) {
+          path.setAttribute("stroke", stroke);
+          path.setAttribute("stroke-width", strokeWidth);
+          path.setAttribute("stroke-linecap", "round");
+          path.setAttribute("stroke-linejoin", "round");
+        }
+        chart.append(path);
+      };
+      const chart = document.createElementNS(svgNamespace, "svg");
+      chart.classList.add("forecast-chart");
+      chart.setAttribute("viewBox", `0 0 ${track.clientWidth} ${chartHeight}`);
+      chart.setAttribute("preserveAspectRatio", "none");
+      chart.setAttribute("aria-hidden", "true");
+
+      const definitions = document.createElementNS(svgNamespace, "defs");
+      definitions.innerHTML = `
+        <linearGradient id="high-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff657f" stop-opacity=".16"></stop>
+          <stop offset="100%" stop-color="#ff657f" stop-opacity="0"></stop>
+        </linearGradient>
+        <linearGradient id="low-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#55a5ff" stop-opacity=".18"></stop>
+          <stop offset="100%" stop-color="#55a5ff" stop-opacity="0"></stop>
+        </linearGradient>
+      `;
+      chart.append(definitions);
+      addPath("high-area", areaPath(highPoints), "url(#high-fill)");
+      addPath("low-area", areaPath(lowPoints), "url(#low-fill)");
+      addPath("high-line", smoothPath(highPoints), "none", "#ff657f", "3");
+      addPath("low-line", smoothPath(lowPoints), "none", "#55a5ff", "3");
+
+      for (const [points, color] of [[highPoints, "#ff4f70"], [lowPoints, "#4295f5"]]) {
+        for (const point of points) {
+          const halo = document.createElementNS(svgNamespace, "circle");
+          halo.setAttribute("cx", point.x);
+          halo.setAttribute("cy", point.y);
+          halo.setAttribute("r", "7");
+          halo.setAttribute("fill", "#fff");
+          chart.append(halo);
+          const marker = document.createElementNS(svgNamespace, "circle");
+          marker.setAttribute("cx", point.x);
+          marker.setAttribute("cy", point.y);
+          marker.setAttribute("r", "4");
+          marker.setAttribute("fill", color);
+          chart.append(marker);
+        }
+      }
+      track.append(chart);
+    }
+
     function renderDailyForecast(daily) {
+      const currentRangeNotice = document.querySelector("#temperature-range");
+      currentRangeNotice.hidden = true;
+      currentRangeNotice.querySelector("#temperature-range-tag").classList.remove("extreme");
+      renderTemperatureRange(daily, 0, null);
       forecastDays.replaceChildren();
-      for (let index = 1; index <= 3; index += 1) {
+      const track = document.createElement("div");
+      track.className = "forecast-track";
+      forecastDays.append(track);
+      for (let index = 1; index <= 5; index += 1) {
         const change = daily.temperature_2m_max[index] - daily.temperature_2m_max[index - 1];
         const humidity = daily.relative_humidity_2m_mean[index];
         const alerts = [];
@@ -490,32 +920,59 @@
         }
 
         const card = document.createElement("article");
-        card.className = "forecast-day";
+        card.className = `forecast-day${index === 1 ? " featured" : ""}`;
         const [description, icon] = conditions[daily.weather_code[index]] || ["天气状况未知", "🌡️"];
-        card.innerHTML = `
-          <p class="forecast-date">${formatForecastDate(daily.time[index], index)}</p>
-          <div class="forecast-icon" role="img" aria-label="${description}">${icon}</div>
-          <p class="forecast-temperature">${Math.round(daily.temperature_2m_max[index])}° / ${Math.round(daily.temperature_2m_min[index])}°</p>
-          <p class="forecast-humidity">湿度 ${humidity}%</p>
-          <div class="forecast-alerts"></div>
-        `;
-        const alertContainer = card.querySelector(".forecast-alerts");
+        const [dayLabel, dateLabel] = formatForecastDate(daily.time[index], index).split(" ");
+        const date = document.createElement("p");
+        date.className = "forecast-date";
+        date.append(document.createTextNode(dayLabel));
+        const dateTime = document.createElement("time");
+        dateTime.textContent = dateLabel;
+        date.append(dateTime);
+
+        const condition = document.createElement("p");
+        condition.className = "forecast-condition";
+        condition.textContent = description;
+        const weatherIcon = document.createElement("div");
+        weatherIcon.className = "forecast-icon";
+        weatherIcon.setAttribute("aria-hidden", "true");
+        weatherIcon.textContent = icon;
+        const maximum = document.createElement("p");
+        maximum.className = "forecast-temperature";
+        maximum.textContent = `${Math.round(daily.temperature_2m_max[index])}°`;
+        const rangeSlot = document.createElement("div");
+        rangeSlot.className = "forecast-range-slot";
+        renderTemperatureRange(daily, index, rangeSlot);
+        const chartSpace = document.createElement("div");
+        chartSpace.className = "forecast-chart-space";
+        chartSpace.setAttribute("aria-hidden", "true");
+        const minimum = document.createElement("p");
+        minimum.className = "forecast-minimum";
+        minimum.textContent = `${Math.round(daily.temperature_2m_min[index])}°`;
+        const humidityValue = document.createElement("p");
+        humidityValue.className = "forecast-humidity";
+        humidityValue.textContent = `湿度 ${humidity}%`;
+        const alertContainer = document.createElement("div");
+        alertContainer.className = "forecast-alerts";
         for (const alert of alerts) {
           const label = document.createElement("span");
           label.className = `forecast-alert ${alert.className}`;
           label.textContent = alert.text;
           alertContainer.append(label);
         }
-        forecastDays.append(card);
+        card.append(date, condition, weatherIcon, maximum, rangeSlot, chartSpace, minimum, humidityValue, alertContainer);
+        track.append(card);
       }
       forecastDays.hidden = false;
+      createForecastChart(track, daily);
       forecastStatus.textContent = "";
       forecastStatus.classList.remove("error");
     }
 
     async function loadDailyForecast(latitude, longitude, timezone, requestId) {
       forecastDays.hidden = true;
-      forecastStatus.textContent = "正在加载未来3天预报…";
+      document.querySelector("#temperature-range").hidden = true;
+      forecastStatus.textContent = "正在加载未来5天预报…";
       forecastStatus.classList.remove("error");
       try {
         const daily = await getDailyForecast(latitude, longitude, timezone);
@@ -555,52 +1012,72 @@
         return;
       }
       const requestId = ++activeRequest;
+      locationButton.disabled = false;
+      showLocationFeedback("", false);
       loadCityWeather(city, requestId);
     });
 
-    async function loadWeatherForCurrentLocation() {
-      const requestId = ++activeRequest;
+    async function loadWeatherForLocation(location, requestId) {
       searchButton.disabled = true;
-      setStatus("正在获取当前位置…", false);
-      let position;
-      let location;
       try {
-        position = await getCurrentPosition();
+        setStatus("正在加载天气…", false);
+        const weather = await getWeatherAtLocation(location);
         if (requestId !== activeRequest) return;
-        location = await getLocationName(position.coords.latitude, position.coords.longitude);
-      } catch (error) {
-        if (requestId !== activeRequest) return;
-        cityInput.value = "成都";
-        await loadCityWeather("成都", requestId, "无法获取定位，正在显示成都天气…");
-        return;
-      }
-
-      if (requestId !== activeRequest) return;
-      cityInput.value = location.name;
-      try {
-        const current = await getForecast(
-          position.coords.latitude,
-          position.coords.longitude,
-          "auto"
-        );
-        if (requestId !== activeRequest) return;
-        displayWeather({ location, current });
+        displayWeather(weather);
         setStatus("", false);
-        loadDailyForecast(
-          position.coords.latitude,
-          position.coords.longitude,
-          "auto",
-          requestId
-        );
+        loadDailyForecast(location.latitude, location.longitude, "auto", requestId);
+        return true;
       } catch (error) {
         if (requestId !== activeRequest) return;
         setStatus(error instanceof TypeError ? "网络连接失败，请检查网络后重试。" : error.message, true);
+        return false;
       } finally {
         if (requestId === activeRequest) searchButton.disabled = false;
       }
     }
 
-    loadWeatherForCurrentLocation();
+    async function useCurrentLocation() {
+      const locationAttemptId = activeRequest;
+      const locationAttemptSequenceId = ++locationAttemptSequence;
+      locationButton.disabled = true;
+      setStatus("正在获取当前位置…", false);
+      showLocationFeedback("", false);
+      try {
+        const position = await getCurrentPosition();
+        if (locationAttemptId !== activeRequest) return;
+        const latitude = position.coords.latitude;
+        const longitude = position.coords.longitude;
+        const location = await getLocationName(latitude, longitude);
+        if (locationAttemptId !== activeRequest) return;
+        location.latitude = latitude;
+        location.longitude = longitude;
+
+        const requestId = ++activeRequest;
+        const loaded = await loadWeatherForLocation(location, requestId);
+        if (requestId !== activeRequest) return;
+        if (!loaded) {
+          setStatus("", false);
+          showLocationFeedback("定位失败，仍显示成都天气", true);
+          return;
+        }
+        cityInput.value = location.name;
+        saveLocation(location);
+        setStatus("", false);
+        showLocationFeedback(`已定位到：${location.name}`, false, 2000);
+      } catch (error) {
+        if (locationAttemptId !== activeRequest) return;
+        setStatus("", false);
+        showLocationFeedback("定位失败，仍显示成都天气", true);
+      } finally {
+        if (locationAttemptSequenceId === locationAttemptSequence) locationButton.disabled = false;
+      }
+    }
+
+    locationButton.addEventListener("click", useCurrentLocation);
+
+    const initialLocation = getSavedLocation() || DEFAULT_LOCATION;
+    cityInput.value = initialLocation.name;
+    loadWeatherForLocation(initialLocation, ++activeRequest);
   </script>
 </body>
 </html>
